@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    animation: flash 0.3s infinite;
+  }
+
+  h1 {
+    font-size: 80px;
+    font-weight: bold;
+    text-shadow: 0 0 20px white;
+    margin: 20px 0;
+  }
+
+  .cake {
+    font-size: 120px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .cake:hover {
+    transform: scale(1.15);
+  }
+
+  @keyframes flash {
+    0% { background-color: red; color: white; }
+    25% { background-color: yellow; color: black; }
+    50% { background-color: blue; color: white; }
+    75% { background-color: purple; color: white; }
+    100% { background-color: green; color: black; }
+  }
+</style>
+</head>
+<body>
+
+<h1>🎉 HAPPY BIRTHDAY! 🎉</h1>
+
+<!-- CLICKABLE CAKE EMOJI -->
+<a href="cake.html">
+  <div class="cake">🎂</div>
+</a>
+
+<script>
+// Happy Birthday melody (frequencies in Hz)
+const notes = [
+  264,264,297,264,352,330,
+  264,264,297,264,396,352,
+  264,264,528,440,352,330,297,
+  466,466,440,352,396,352
+];
+
+const durations = [
+  300,300,600,600,600,1200,
+  300,300,600,600,600,1200,
+  300,300,600,600,600,600,1200,
+  300,300,600,600,600,1200
+];
+
+const audio = new (window.AudioContext || window.webkitAudioContext)();
+
+function playNote(freq, duration, callback) {
+  const osc = audio.createOscillator();
+  const gain = audio.createGain();
+
+  osc.frequency.value = freq;
+  osc.connect(gain);
+  gain.connect(audio.destination);
+
+  osc.start();
+  gain.gain.setValueAtTime(0.2, audio.currentTime);
+
+  setTimeout(() => {
+    osc.stop();
+    if (callback) callback();
+  }, duration);
+}
+
+let i = 0;
+function playSong() {
+  if (i < notes.length) {
+    playNote(notes[i], durations[i], () => { i++; playSong(); });
+  }
+}
+
+setTimeout(playSong, 500);
+</script>
+
+</body>
+</html>
+
